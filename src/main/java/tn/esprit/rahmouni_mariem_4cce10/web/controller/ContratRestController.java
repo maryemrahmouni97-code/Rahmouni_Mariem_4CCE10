@@ -43,4 +43,9 @@ public class ContratRestController {
         contrat.setIdContrat(id);
         return contratServices.update(contrat);
     }
+
+    @PostMapping("/addWithPayment")
+    public Contrat addWithPayment(@RequestBody Contrat c) {
+        return contratServices.addWithPayment(c);
+    }
 }

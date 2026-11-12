@@ -8,4 +8,7 @@ public interface IVehiculeServices {
     List<Vehicule> findAll();
     void deleteById(long id);
     Vehicule update(Vehicule vehicule);
+    Vehicule assignAgence(Long idVehicule, Long idAgence);
+    void unassignAgence(Long idVehicule, Long idEquipement);
+    Vehicule addAndAssignAgence(Vehicule vehicule, Long idAgence);
 }

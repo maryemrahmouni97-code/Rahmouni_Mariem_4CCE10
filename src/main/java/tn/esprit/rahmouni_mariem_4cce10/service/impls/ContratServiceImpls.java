@@ -8,6 +8,8 @@ import tn.esprit.rahmouni_mariem_4cce10.exception.ResourceNotFoundException;
 import tn.esprit.rahmouni_mariem_4cce10.repository.IContratRepository;
 import tn.esprit.rahmouni_mariem_4cce10.service.IContratServices;
 
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -62,5 +64,20 @@ public class ContratServiceImpls implements IContratServices {
         existant.setValide(contrat.isValide());
 
         return contratRepository.save(existant);
+    }
+
+
+
+    @Override
+    @Transactional
+    public Contrat addWithPayment(Contrat c) {
+
+        if (c.getIdContrat() != null) {
+            throw new IllegalArgumentException(
+                    "Un nouveau contrat ne doit pas avoir d'identifiant"
+            );
+        }
+
+        return contratRepository.save(c);
     }
 }

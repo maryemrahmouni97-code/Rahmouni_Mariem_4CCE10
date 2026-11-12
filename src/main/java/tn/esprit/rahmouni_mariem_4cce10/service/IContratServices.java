@@ -15,4 +15,6 @@ public interface IContratServices {
     void deleteById(long id);
 
     Contrat update(Contrat contrat);
+    Contrat addWithPayment(Contrat c);
+
 }

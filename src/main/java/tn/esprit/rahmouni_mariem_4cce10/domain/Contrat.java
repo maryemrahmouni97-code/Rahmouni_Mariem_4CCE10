@@ -22,9 +22,9 @@ public class Contrat {
     private LocalDate dateSignature;
     private BigDecimal montantTotal;
     private boolean valide;
-    @OneToOne(fetch = FetchType.LAZY)
-    @ToString.Exclude
-    private Reservation reservation;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    private Paiement paiement;
 
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @ToString.Exclude
