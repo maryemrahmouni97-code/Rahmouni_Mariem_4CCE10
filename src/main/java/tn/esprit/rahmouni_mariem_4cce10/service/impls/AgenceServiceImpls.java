@@ -40,4 +40,14 @@ public class AgenceServiceImpls implements IAgenceServices {
     public Agence update(Agence agence) {
         return agenceRepository.save(agence);
     }
+
+    @Override
+    public List<Agence> getByVilleAndAdresse(String ville, String adresse) {
+        return agenceRepository.findByVilleContainsIgnoreCaseAndAdresseContainsIgnoreCase(ville, adresse);
+    }
+
+    @Override
+    public Agence getByNom(String nom) {
+        return agenceRepository.findByNom(nom);
+    }
 }

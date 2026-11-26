@@ -1,11 +1,17 @@
-
 package tn.esprit.rahmouni_mariem_4cce10.web.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.rahmouni_mariem_4cce10.domain.Vehicule;
-import tn.esprit.rahmouni_mariem_4cce10.service.impls.VehiculeServiceImpls;
+import jakarta.validation.Valid;
 
+import tn.esprit.rahmouni_mariem_4cce10.domain.Vehicule;
+import tn.esprit.rahmouni_mariem_4cce10.domain.CategorieVehicule;
+import tn.esprit.rahmouni_mariem_4cce10.domain.StatutVehicule;
+import tn.esprit.rahmouni_mariem_4cce10.dto.VehiculeDTO;
+import tn.esprit.rahmouni_mariem_4cce10.dto.VehiculeRequestDTO;
+import tn.esprit.rahmouni_mariem_4cce10.service.IVehiculeServices;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -13,23 +19,25 @@ import java.util.List;
 @RequiredArgsConstructor
 public class VehiculeRestController {
 
-    private final VehiculeServiceImpls vehiculeServices;
+    private final IVehiculeServices vehiculeServices;
 
-    // Ajouter un véhicule
+    // ==================== CRUD ====================
+
+    // Ajouter un véhicule avec Bean Validation
     @PostMapping
-    public Vehicule add(@RequestBody Vehicule vehicule) {
-        return vehiculeServices.create(vehicule);
+    public VehiculeDTO add(@Valid @RequestBody VehiculeRequestDTO dto) {
+        return vehiculeServices.create(dto);
     }
 
     // Chercher un véhicule par ID
     @GetMapping("/{id}")
-    public Vehicule getVehiculeById(@PathVariable Long id) {
+    public VehiculeDTO getVehiculeById(@PathVariable Long id) {
         return vehiculeServices.findbyId(id);
     }
 
     // Afficher tous les véhicules
     @GetMapping
-    public List<Vehicule> getVehicules() {
+    public List<VehiculeDTO> getVehicules() {
         return vehiculeServices.findAll();
     }
 
@@ -41,13 +49,21 @@ public class VehiculeRestController {
 
     // Modifier un véhicule
     @PutMapping("/{id}")
-    public Vehicule update(
+    public VehiculeDTO update(
             @PathVariable Long id,
-            @RequestBody Vehicule vehicule) {
+            @RequestBody VehiculeDTO vehiculeDTO) {
 
-        vehicule.setIdVehicule(id);
-        return vehiculeServices.update(vehicule);
+        vehiculeDTO = new VehiculeDTO(
+                id,
+                vehiculeDTO.marque(),
+                vehiculeDTO.modele(),
+                vehiculeDTO.matricule()
+        );
+
+        return vehiculeServices.update(vehiculeDTO);
     }
+
+    // ==================== AFFECTATION AGENCE ====================
 
     // Affecter une agence à un véhicule
     @PutMapping("/{idVehicule}/agences/{idAgence}")
@@ -60,9 +76,7 @@ public class VehiculeRestController {
 
     // Désaffecter l'agence d'un véhicule
     @DeleteMapping("/{idVehicule}/agence")
-    public void unassignAgence(
-            @PathVariable Long idVehicule) {
-
+    public void unassignAgence(@PathVariable Long idVehicule) {
         vehiculeServices.unassignAgence(idVehicule, null);
     }
 
@@ -73,5 +87,83 @@ public class VehiculeRestController {
             @PathVariable Long idAgence) {
 
         return vehiculeServices.addAndAssignAgence(vehicule, idAgence);
+    }
+
+    // ==================== K1 - K10 ====================
+
+    // K1 - Recherche par marque
+    @GetMapping("/recherche/marque/{marque}")
+    public List<VehiculeDTO> findByMarque(@PathVariable String marque) {
+        return vehiculeServices.findByMarque(marque);
+    }
+
+    // K2 - Recherche par catégorie et statut
+    @GetMapping("/recherche/categorie-statut")
+    public List<VehiculeDTO> findByCategorieAndStatut(
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam StatutVehicule statut) {
+
+        return vehiculeServices.findByCategorieAndStatut(categorie, statut);
+    }
+
+    // K3 - Recherche par intervalle de tarifs
+    @GetMapping("/recherche/tarif")
+    public List<VehiculeDTO> findByTarifBetween(
+            @RequestParam BigDecimal min,
+            @RequestParam BigDecimal max) {
+
+        return vehiculeServices.findByTarifBetween(min, max);
+    }
+
+    // K4 - Recherche par mot-clé dans le modèle
+    @GetMapping("/recherche/model")
+    public List<VehiculeDTO> findByModelContaining(
+            @RequestParam String motCle) {
+
+        return vehiculeServices.findByModelContaining(motCle);
+    }
+
+    // K5 - Recherche par liste de catégories
+    @GetMapping("/recherche/categories")
+    public List<VehiculeDTO> findByCategories(
+            @RequestParam List<CategorieVehicule> categories) {
+
+        return vehiculeServices.findByCategories(categories);
+    }
+
+    // K6 - Vérifier si une immatriculation existe
+    @GetMapping("/recherche/immatriculation")
+    public boolean existsByImmatricula(
+            @RequestParam String immatriculation) {
+
+        return vehiculeServices.existsByImmatricula(immatriculation);
+    }
+
+    // K7 - Compter les véhicules par statut
+    @GetMapping("/recherche/count-statut")
+    public long countByStatut(@RequestParam StatutVehicule statut) {
+
+        return vehiculeServices.countByStatut(statut);
+    }
+
+    // K8 - Les 3 véhicules les moins chers
+    @GetMapping("/recherche/top3-cheapest")
+    public List<VehiculeDTO> findTop3Cheapest() {
+
+        return vehiculeServices.findTop3Cheapest();
+    }
+
+    // K9 - Recherche par agence
+    @GetMapping("/recherche/agence/{agenceId}")
+    public List<VehiculeDTO> findByAgenceId(@PathVariable Long agenceId) {
+
+        return vehiculeServices.findByAgenceId(agenceId);
+    }
+
+    // K10 - Véhicules sans agence
+    @GetMapping("/recherche/sans-agence")
+    public List<VehiculeDTO> findWithoutAgence() {
+
+        return vehiculeServices.findWithoutAgence();
     }
 }
