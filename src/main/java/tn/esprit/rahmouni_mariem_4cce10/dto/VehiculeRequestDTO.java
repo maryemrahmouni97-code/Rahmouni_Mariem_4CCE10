@@ -1,14 +1,18 @@
+
 package tn.esprit.rahmouni_mariem_4cce10.dto;
 
 import jakarta.validation.constraints.*;
 import tn.esprit.rahmouni_mariem_4cce10.domain.CategorieVehicule;
+
 import java.math.BigDecimal;
 
 public record VehiculeRequestDTO(
 
         @NotBlank(message = "L'immatriculation est obligatoire")
-        @Pattern(regexp = "^\\d{3}TU\\d{4}$",
-                message = "Format attendu : 120TU1001")
+        @Pattern(
+                regexp = "^\\d{3}TU\\d{4}$",
+                message = "Format attendu : 120TU1001"
+        )
         String immatriculation,
 
         @NotBlank(message = "La marque est obligatoire")

@@ -1,7 +1,9 @@
+
 package tn.esprit.rahmouni_mariem_4cce10.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+
 import tn.esprit.rahmouni_mariem_4cce10.domain.Vehicule;
 import tn.esprit.rahmouni_mariem_4cce10.dto.VehiculeDTO;
 
@@ -14,5 +16,10 @@ public interface VehiculeMapper {
 
     @Mapping(source = "matricule", target = "immatricula")
     @Mapping(source = "modele", target = "model")
+    @Mapping(target = "categorie", ignore = true)
+    @Mapping(target = "tarifJournalier", ignore = true)
+    @Mapping(target = "statut", ignore = true)
+    @Mapping(target = "agence", ignore = true)
+    @Mapping(target = "equipements", ignore = true)
     Vehicule toEntity(VehiculeDTO vehiculeDTO);
 }
